@@ -7,8 +7,8 @@
  * defined in supabase/schema.sql. Never put the service_role key in this project.
  */
 export const CONFIG = Object.freeze({
-  SUPABASE_URL: 'https://YOUR-PROJECT-REF.supabase.co',
-  SUPABASE_ANON_KEY: 'YOUR-SUPABASE-ANON-KEY',
+  SUPABASE_URL: 'https://qtvhgbwkwxnwxuagzket.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_qAClUVBzZJanlwAgrogNBQ_ELxdYtIW',
   SELLER_PHONE: '255765596581',
   OFFICE_ADDRESS: 'Ofisi kuu, Dar es Salaam (weka anwani kamili hapa)',
   OFFICE_MAP_URL: '',
