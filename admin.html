@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tyre Center | Admin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>Tyre Center</strong><small>Usimamizi wa katalogi</small></span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="admin-logout" hidden>Toka</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="gate" class="gate">
+      <h1>Usimamizi wa katalogi</h1>
+      <p id="gate-msg" class="muted">Ingia kwa namba ya simu yenye ruhusa ya admin.</p>
+      <button type="button" class="btn btn-primary" id="gate-login">Ingia</button>
+    </section>
+
+    <section id="admin-view" hidden>
+      <div class="admin-toolbar">
+        <h1>Bidhaa</h1>
+        <button type="button" class="btn btn-primary" id="new-tire">Bidhaa mpya</button>
+      </div>
+      <p id="admin-status" class="status"></p>
+      <ul id="admin-list" class="admin-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog-head">
+      <h2 id="login-title">Ingia kwa simu</h2>
+      <button type="button" class="icon-btn" data-close-dialog="login-dialog" aria-label="Funga">×</button>
+    </div>
+    <form id="login-phone-form" class="stack" novalidate>
+      <label>Namba ya simu
+        <input id="login-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required>
+      </label>
+      <p class="hint">Utapokea msimbo wa tarakimu 6 kwa SMS.</p>
+      <button type="submit" class="btn btn-primary btn-block">Tuma msimbo</button>
+    </form>
+    <form id="login-code-form" class="stack" novalidate hidden>
+      <p id="login-sent-to" class="hint"></p>
+      <label>Msimbo wa SMS
+        <input id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Thibitisha</button>
+      <button type="button" id="login-resend" class="btn btn-ghost btn-block" disabled>Tuma tena</button>
+      <button type="button" id="login-change" class="link-btn">Badilisha namba</button>
+    </form>
+    <p id="login-error" class="error" role="alert"></p>
+  </dialog>
+
+  <dialog id="tire-dialog" class="dialog-wide" aria-labelledby="tire-dialog-title">
+    <div class="dialog-head">
+      <h2 id="tire-dialog-title">Bidhaa mpya</h2>
+      <button type="button" class="icon-btn" data-close-dialog="tire-dialog" aria-label="Funga">×</button>
+    </div>
+    <form id="tire-form" class="stack" novalidate>
+      <input type="hidden" name="tire_id">
+      <div class="grid-2">
+        <label>Brand<input name="brand" maxlength="60" required></label>
+        <label>Ukubwa (size)<input name="tire_size" maxlength="20" placeholder="205/55R16" required></label>
+        <label>Tier
+          <select name="tier">
+            <option>Premium</option>
+            <option selected>Mid</option>
+            <option>Budget</option>
+          </select>
+        </label>
+        <label>Pattern<input name="pattern" maxlength="60"></label>
+        <label>Bei (TZS)<input name="unit_price_tzs" type="number" min="0" step="1" inputmode="numeric" required></label>
+        <label>Stock
+          <select name="stock_status">
+            <option value="in_stock">Ipo stock</option>
+            <option value="low_stock">Stock chache</option>
+            <option value="backorder">Inasubiri stock</option>
+            <option value="out_of_stock">Imeisha</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="is_active" checked> Inaonekana kwenye katalogi</label>
+      <label>Picha kutoka kwenye kifaa (hadi 2MB)<input type="file" name="image" accept="image/*"></label>
+      <label>Au kiungo cha picha (https://)<input name="image_url" type="url" placeholder="https://..."></label>
+      <div class="thumb-preview" id="tire-preview"></div>
+      <p id="tire-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="tire-save">Hifadhi bidhaa</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

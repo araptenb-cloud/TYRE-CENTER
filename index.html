@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tyre Center: katalogi ya matairi, chuja kwa tier, size na brand, na uweke oda kwa dakika chache.">
+  <meta name="theme-color" content="#15191f">
+  <title>Tyre Center | Katalogi ya Matairi</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <noscript><p class="container">Tafadhali washa JavaScript ili kutumia tovuti hii.</p></noscript>
+  <a class="skip-link" href="#catalog">Ruka hadi katalogi</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Tyre Center</strong>
+          <small>Katalogi &amp; oda ya haraka</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="account" id="account" hidden></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-login">Ingia</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-logout" hidden>Toka</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1>Chagua tairi lako</h1>
+      <p>Tafuta kwa size au brand, chuja kwa tier, kisha weka oda kwa dakika chache.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Tafuta na chuja">
+      <div class="field">
+        <label for="search">Tafuta</label>
+        <input id="search" type="search" placeholder="Size (mf. 205/55R16) au brand" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="filter-brand">Brand</label>
+        <select id="filter-brand"><option value="">Brand zote</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-size">Size</label>
+        <select id="filter-size"><option value="">Size zote</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">Panga kwa</label>
+        <select id="sort">
+          <option value="tier">Tier (Premium kwanza)</option>
+          <option value="price-asc">Bei: ndogo hadi kubwa</option>
+          <option value="price-desc">Bei: kubwa hadi ndogo</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="chips" role="group" aria-label="Chuja kwa tier">
+      <button type="button" class="chip is-on" data-tier="all" aria-pressed="true">Zote</button>
+      <button type="button" class="chip" data-tier="Premium" aria-pressed="false">Premium</button>
+      <button type="button" class="chip" data-tier="Mid" aria-pressed="false">Mid</button>
+      <button type="button" class="chip" data-tier="Budget" aria-pressed="false">Budget</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">Inapakia katalogi…</p>
+    <section id="catalog" class="grid" aria-label="Katalogi ya matairi"></section>
+
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title">Malipo, usafirishaji na ofisi</h2>
+      <div class="info-grid">
+        <article class="card-plain">
+          <h3>Malipo</h3>
+          <p>Lipa kwa M-Pesa, Tigo Pesa, Airtel Money au benki baada ya muuzaji kuthibitisha oda. Weka kumbukumbu ya malipo kwenye fomu ya oda.</p>
+        </article>
+        <article class="card-plain">
+          <h3>Dar es Salaam</h3>
+          <p>Dar Delivery inasafirisha ndani ya jiji. Weka mtaa na alama ya kutambulika ili dereva apate eneo kwa urahisi.</p>
+        </article>
+        <article class="card-plain">
+          <h3>Mikoani</h3>
+          <p>Usafirishaji wa mikoani unafanyika kwa basi au kampuni ya usafirishaji. Weka mkoa na kituo cha kuchukulia.</p>
+        </article>
+        <article class="card-plain">
+          <h3>Ofisini</h3>
+          <p id="office-text"></p>
+          <a id="office-map" class="btn btn-ghost btn-sm" target="_blank" rel="noopener" hidden>Fungua ramani</a>
+        </article>
+        <article class="card-plain card-warn span-2">
+          <h3>Uthibitisho wa malipo</h3>
+          <p>Tunakubali screenshot halisi za muamala wa simu au benki pekee, zenye kumbukumbu inayoonekana. Screenshot za uongo, zilizohaririwa au zilizotumika tena hazikubaliwi, na oda husika itasitishwa.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Tyre Center. Bei ni makadirio hadi stock ithibitishwe na muuzaji.</div>
+  </footer>
+
+  <div id="cart-bar" class="cart-bar" hidden>
+    <div class="cart-summary">
+      <strong id="cart-count">0 bidhaa</strong>
+      <span id="cart-total"></span>
+    </div>
+    <button type="button" class="btn btn-primary" id="cart-open">Endelea na oda</button>
+  </div>
+
+  <!-- Ingia kwa OTP ya simu -->
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog-head">
+      <h2 id="login-title">Ingia kwa simu</h2>
+      <button type="button" class="icon-btn" data-close-dialog="login-dialog" aria-label="Funga">×</button>
+    </div>
+    <form id="login-phone-form" class="stack" novalidate>
+      <label>Namba ya simu
+        <input id="login-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required>
+      </label>
+      <p class="hint">Utapokea msimbo wa tarakimu 6 kwa SMS.</p>
+      <button type="submit" class="btn btn-primary btn-block">Tuma msimbo</button>
+    </form>
+    <form id="login-code-form" class="stack" novalidate hidden>
+      <p id="login-sent-to" class="hint"></p>
+      <label>Msimbo wa SMS
+        <input id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Thibitisha</button>
+      <button type="button" id="login-resend" class="btn btn-ghost btn-block" disabled>Tuma tena</button>
+      <button type="button" id="login-change" class="link-btn">Badilisha namba</button>
+    </form>
+    <p id="login-error" class="error" role="alert"></p>
+  </dialog>
+
+  <!-- Kamilisha oda -->
+  <dialog id="checkout-dialog" class="dialog-wide" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <h2 id="checkout-title">Kamilisha oda</h2>
+      <button type="button" class="icon-btn" data-close-dialog="checkout-dialog" aria-label="Funga">×</button>
+    </div>
+    <form id="checkout-form" class="stack" novalidate>
+      <fieldset>
+        <legend>Njia ya kupokea</legend>
+        <div id="delivery-options" class="options"></div>
+      </fieldset>
+      <div class="grid-2">
+        <label>Jina kamili
+          <input name="name" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>Namba ya simu
+          <input name="phone" type="tel" autocomplete="tel" maxlength="16" placeholder="07XX XXX XXX" required>
+        </label>
+      </div>
+      <div id="location-fields" class="grid-2">
+        <label><span data-label="region">Mkoa</span><input name="region" maxlength="80"></label>
+        <label><span data-label="stop">Kituo</span><input name="stop" maxlength="160"></label>
+        <label class="span-2"><span data-label="landmark">Alama ya kutambulika</span><input name="landmark" maxlength="160"></label>
+      </div>
+      <div class="grid-2">
+        <label>Kumbukumbu ya malipo (hiari)<input name="payment_ref" maxlength="60"></label>
+        <label>Maelezo (hiari)<input name="notes" maxlength="300"></label>
+      </div>
+      <section class="summary" id="checkout-summary" aria-label="Muhtasari wa oda"></section>
+      <p class="hint">Bei ni makadirio. Muuzaji atathibitisha bei ya mwisho na upatikanaji wa stock kabla ya malipo.</p>
+      <p id="checkout-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="checkout-submit">Thibitisha oda</button>
+    </form>
+  </dialog>
+
+  <!-- Oda imepokelewa -->
+  <dialog id="success-dialog" aria-labelledby="success-title">
+    <div class="dialog-head">
+      <h2 id="success-title">Oda imepokelewa</h2>
+      <button type="button" class="icon-btn" data-close-dialog="success-dialog" aria-label="Funga">×</button>
+    </div>
+    <p class="success-line">Namba ya oda: <strong id="success-order"></strong></p>
+    <p class="hint">Makadirio ya jumla: <strong id="success-total"></strong>. Muuzaji atathibitisha bei na stock.</p>
+    <div class="actions-col">
+      <a id="success-wa" class="btn btn-wa btn-block" target="_blank" rel="noopener">Tuma WhatsApp kwa muuzaji</a>
+      <a id="success-sms" class="btn btn-block">Tuma SMS kwa muuzaji</a>
+      <button type="button" class="btn btn-ghost btn-block" data-close-dialog="success-dialog">Funga</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
